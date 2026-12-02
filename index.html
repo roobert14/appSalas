@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juego Web</title>
+  <!-- Google Fonts: Plus Jakarta Sans e Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgPrimary: '#F8FAFC',
+            textPrimary: '#0F172A',
+            textSecondary: '#64748B',
+            accent: '#3B82F6',
+            accentHover: '#2563EB',
+            success: '#10B981',
+            danger: '#EF4444',
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            body: ['"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-bgPrimary text-textPrimary font-body min-h-screen flex flex-col">
+
+  <!-- Barra superior -->
+  <header class="w-full bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <!-- Logo -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-textPrimary text-white font-heading font-bold flex items-center justify-center text-lg">
+          L
+        </div>
+        <span class="font-heading font-bold text-xl">Logo</span>
+      </div>
+
+      <!-- Título del juego -->
+      <h1 class="font-heading text-2xl md:text-3xl font-bold text-center">
+        Título del juego
+      </h1>
+
+      <!-- Usuario y Cerrar sesión -->
+      <div class="flex items-center gap-3">
+        <span class="text-sm font-medium text-textSecondary">Usuario: <strong class="text-textPrimary">Xavi</strong></span>
+        <button class="px-3.5 py-2 rounded-xl bg-danger/10 text-danger hover:bg-danger hover:text-white font-semibold text-sm transition cursor-pointer">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-6 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Columna izquierda: Acciones principales (5 cols) -->
+      <div class="lg:col-span-5 space-y-4">
+        <a href="#"
+          class="block w-full p-7 rounded-2xl bg-accent hover:bg-accentHover text-white shadow-sm transition group">
+          <h2 class="font-heading text-2xl font-bold mb-1">Crear una sala</h2>
+          <p class="text-blue-100 text-sm">Configura una partida pública o privada para tus amigos.</p>
+        </a>
+
+        <a href="#"
+          class="block w-full p-7 rounded-2xl bg-textPrimary hover:bg-slate-800 text-white shadow-sm transition">
+          <h2 class="font-heading text-2xl font-bold mb-1">Unirse a una sala</h2>
+          <p class="text-slate-300 text-sm">Explora salas disponibles o entra mediante código.</p>
+        </a>
+
+        <!-- Caja de Lista de usuarios (esquina superior derecha en boceto, integrada aquí para limpieza visual) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <h3 class="font-heading text-base font-semibold mb-3 flex items-center justify-between">
+            <span>Lista de jugadores</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-success"></span>
+          </h3>
+          <ul class="space-y-2 text-sm">
+            <li class="flex items-center justify-between px-3 py-2 rounded-lg bg-bgPrimary">
+              <span class="font-medium">Xavi</span>
+              <span class="text-xs text-success font-medium">En línea</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Columna derecha: Lista de las salas (7 cols) -->
+      <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="font-heading text-2xl font-bold">Lista de las salas</h2>
+          <span class="text-xs font-semibold uppercase tracking-wider text-textSecondary bg-bgPrimary px-3 py-1 rounded-full">
+            2 activas
+          </span>
+        </div>
+
+        <div class="divide-y divide-slate-100">
+          <!-- Fila de sala ejemplo -->
+          <div class="py-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="font-heading font-semibold text-lg">Nombre sala</p>
+              <p class="text-xs text-textSecondary">Pública • 2/6 jugadores</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button class="px-4 py-2 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-sm transition cursor-pointer">
+                Unirse
+              </button>
+              <button class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-danger/10 hover:text-danger hover:border-danger/30 text-textSecondary font-semibold text-sm transition cursor-pointer">
+                Salir
+              </button>
+            </div>
+          </div>
+
+          <!-- Sala 1 -->
+          <div class="py-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="font-heading font-semibold text-lg">Sala 1</p>
+              <p class="text-xs text-textSecondary">Privada • 4/6 jugadores</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button class="px-4 py-2 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-sm transition cursor-pointer">
+                Unirse
+              </button>
+              <button class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-danger/10 hover:text-danger hover:border-danger/30 text-textSecondary font-semibold text-sm transition cursor-pointer">
+                Salir
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+</body>
+</html>

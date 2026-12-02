@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unirse a Sala Pública</title>
+  <!-- Google Fonts: Plus Jakarta Sans e Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgPrimary: '#F8FAFC',
+            textPrimary: '#0F172A',
+            textSecondary: '#64748B',
+            accent: '#3B82F6',
+            accentHover: '#2563EB',
+            success: '#10B981',
+            danger: '#EF4444',
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            body: ['"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-bgPrimary text-textPrimary font-body min-h-screen flex flex-col">
+
+  <!-- Barra superior -->
+  <header class="w-full max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-textPrimary text-white font-heading font-bold flex items-center justify-center text-lg">
+        L
+      </div>
+      <span class="font-heading font-bold text-xl">Logo</span>
+    </div>
+
+    <a href="#"
+      class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 font-semibold text-[15px] transition">
+      Volver
+    </a>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="flex-1 flex items-center justify-center px-4 pb-12">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+      <div class="flex items-center justify-center gap-2 mb-2">
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-success/10 text-success">
+          Acceso abierto
+        </span>
+      </div>
+      <h1 class="font-heading text-2xl md:text-3xl font-bold text-center mb-2">Unirse a sala pública</h1>
+      <p class="text-textSecondary text-sm text-center mb-8">Escribe el nombre de la sala o entra directamente en una partida abierta</p>
+
+      <!-- Formulario directo sin contraseña -->
+      <form class="space-y-5">
+        <div>
+          <label class="block text-sm font-medium text-textPrimary mb-1.5">Nombre de la sala pública:</label>
+          <input type="text" placeholder="Ej. Sala 1"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-bgPrimary focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition" />
+        </div>
+
+        <button type="submit"
+          class="w-full py-3 px-5 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-[15px] shadow-sm transition cursor-pointer">
+          Unirse a la sala
+        </button>
+      </form>
+
+      <!-- Acceso rápido alternativo -->
+      <div class="mt-6 pt-6 border-t border-slate-200 flex items-center justify-between text-sm">
+        <span class="text-textSecondary">¿No sabes el nombre exacto?</span>
+        <a href="unirse-lista.html" class="font-semibold text-accent hover:text-accentHover transition">
+          Ver lista de salas →
+        </a>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

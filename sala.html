@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juego Web</title>
+  <!-- Google Fonts: Plus Jakarta Sans e Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgPrimary: '#F8FAFC',
+            textPrimary: '#0F172A',
+            textSecondary: '#64748B',
+            accent: '#3B82F6',
+            accentHover: '#2563EB',
+            success: '#10B981',
+            danger: '#EF4444',
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            body: ['"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-bgPrimary text-textPrimary font-body min-h-screen flex flex-col">
+
+  <!-- Barra superior -->
+  <header class="w-full max-w-6xl mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-textPrimary text-white font-heading font-bold flex items-center justify-center text-lg">
+        L
+      </div>
+      <span class="font-heading font-bold text-xl">Logo</span>
+      <span class="ml-2 px-3 py-1 rounded-full text-xs font-semibold bg-accent/10 text-accent">
+        Tipo: Privada
+      </span>
+    </div>
+
+    <h1 class="font-heading text-2xl md:text-3xl font-bold">Salas</h1>
+
+    <a href="#"
+      class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 font-semibold text-[15px] transition">
+      Volver
+    </a>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-6 py-4 pb-12 flex flex-col justify-between">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+
+      <!-- Lista de Miembros (7 cols) -->
+      <section class="md:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-heading text-xl font-bold">Miembros</h2>
+          <span class="text-xs text-textSecondary font-medium">3 jugadores</span>
+        </div>
+
+        <ul class="space-y-3">
+          <!-- Miembro 1: Paco -->
+          <li class="flex items-center justify-between p-3.5 rounded-xl bg-bgPrimary border border-slate-200/70">
+            <div class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-success"></span>
+              <span class="font-medium">Paco</span>
+            </div>
+            <!-- Acciones solo admin -->
+            <div class="flex items-center gap-1.5">
+              <button title="Agregar amigo" class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:border-accent hover:text-accent font-bold text-sm transition cursor-pointer">
+                +
+              </button>
+              <button title="Bloquear usuario" class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:border-danger hover:text-danger text-xs transition cursor-pointer">
+                ⊘
+              </button>
+              <button class="px-2.5 py-1.5 rounded-lg bg-danger/10 text-danger hover:bg-danger hover:text-white text-xs font-semibold transition cursor-pointer">
+                Echar
+              </button>
+            </div>
+          </li>
+
+          <!-- Miembro 2: Robert -->
+          <li class="flex items-center justify-between p-3.5 rounded-xl bg-bgPrimary border border-slate-200/70">
+            <div class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-success"></span>
+              <span class="font-medium">Robert</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button title="Agregar amigo" class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:border-accent hover:text-accent font-bold text-sm transition cursor-pointer">
+                +
+              </button>
+              <button title="Bloquear usuario" class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:border-danger hover:text-danger text-xs transition cursor-pointer">
+                ⊘
+              </button>
+              <button class="px-2.5 py-1.5 rounded-lg bg-danger/10 text-danger hover:bg-danger hover:text-white text-xs font-semibold transition cursor-pointer">
+                Echar
+              </button>
+            </div>
+          </li>
+
+          <!-- Miembro 3: Xavi (Admin) -->
+          <li class="flex items-center justify-between p-3.5 rounded-xl bg-bgPrimary border border-slate-200/70">
+            <div class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-success"></span>
+              <span class="font-medium">Xavi</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-textPrimary text-white">Admin</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button title="Agregar amigo" class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:border-accent hover:text-accent font-bold text-sm transition cursor-pointer">
+                +
+              </button>
+              <button title="Bloquear usuario" class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:border-danger hover:text-danger text-xs transition cursor-pointer">
+                ⊘
+              </button>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Leyenda de controles de Admin (5 cols) -->
+      <aside class="md:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-accent">Panel de Administrador</span>
+        <h3 class="font-heading text-lg font-bold">Permisos de sala</h3>
+        <ul class="text-sm text-textSecondary space-y-2">
+          <li><strong class="text-textPrimary">+</strong> : Agregar jugador a tu lista.</li>
+          <li><strong class="text-textPrimary">⊘</strong> : Bloquear acceso a la sala.</li>
+          <li><strong class="text-danger">Echar</strong> : Expulsar de la partida actual.</li>
+        </ul>
+      </aside>
+
+    </div>
+
+    <!-- Botón Iniciar (Solo Admin) -->
+    <div class="mt-8 flex flex-col items-center">
+      <button class="w-full max-w-sm py-3.5 px-6 rounded-xl bg-accent hover:bg-accentHover text-white font-heading font-bold text-lg shadow-sm transition cursor-pointer">
+        Iniciar partida
+      </button>
+      <span class="text-xs text-textSecondary mt-2">Visible y activo únicamente para el administrador</span>
+    </div>
+  </main>
+
+</body>
+</html>
